@@ -1,0 +1,72 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Booking extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'vehicle_id',
+        'coupon_id',
+        'start_date',
+        'total_days',
+        'total_price',
+        'deposit_amount',
+        'deposit_status',
+        'status',
+    ];
+
+    protected $casts = [
+        'start_date' => 'date',
+        'total_days' => 'integer',
+        'total_price' => 'decimal:2',
+        'deposit_amount' => 'decimal:2',
+        'status' => 'string',
+        'deposit_status' => 'string',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function vehicle()
+    {
+        return $this->belongsTo(Vehicle::class);
+    }
+
+    public function coupon()
+    {
+        return $this->belongsTo(Coupon::class);
+    }
+
+    public function statusLogs()
+    {
+        return $this->hasMany(BookingStatusLog::class);
+    }
+
+    public function damageReports()
+    {
+        return $this->hasMany(DamageReport::class);
+    }
+
+    public function feedbacks()
+    {
+        return $this->hasMany(Feedback::class);
+    }
+
+    public function histories()
+    {
+        return $this->hasMany(History::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+}
